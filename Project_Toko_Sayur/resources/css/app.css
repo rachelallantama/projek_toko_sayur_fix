@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+    --font-display: 'Bricolage Grotesque', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+    /* Hijau daun - dipakai khusus untuk aksen, tombol utama, & status tersedia */
+    --color-daun-50: #f2f8f4;
+    --color-daun-100: #dfeee5;
+    --color-daun-200: #bfe0cc;
+    --color-daun-500: #2f855a;
+    --color-daun-600: #246c48;
+    --color-daun-700: #1b5438;
+    --color-daun-800: #143f2a;
+    --color-daun-900: #0d2b1c;
+
+    /* Kuning kunyit - aksen hangat & peringatan stok menipis */
+    --color-kunyit-100: #fef3c7;
+    --color-kunyit-400: #f59e0b;
+    --color-kunyit-500: #d97706;
+    --color-kunyit-700: #92400e;
+    --color-kunyit-900: #451a03;
+
+    /* Merah cabai - stok habis & hapus */
+    --color-cabai-100: #fee2e2;
+    --color-cabai-500: #ef4444;
+    --color-cabai-600: #dc2626;
+    --color-cabai-700: #991b1b;
+
+    /* Netral hangat agar tidak terasa seperti template monokrom */
+    --color-kertas: #faf9f6;
+    --color-tinta: #1c1917;
+    --color-tinta-redup: #57534e;
+    --color-garis: #e7e5e4;
+}
+
+@layer base {
+    body {
+        @apply bg-kertas font-sans text-tinta antialiased selection:bg-daun-100 selection:text-daun-900;
+    }
+    h1, h2, h3 {
+        @apply font-display tracking-tight text-tinta;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150
+            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun-600
+            disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.99];
+    }
+    .btn-sm {
+        @apply rounded-lg px-3.5 py-2 text-xs;
+    }
+    .btn-primary {
+        @apply bg-daun-700 text-white shadow-xs hover:bg-daun-800;
+    }
+    .btn-ghost {
+        @apply bg-white text-tinta ring-1 ring-inset ring-garis hover:bg-stone-100/80;
+    }
+    .btn-danger {
+        @apply bg-cabai-600 text-white hover:bg-cabai-700;
+    }
+    .input {
+        @apply w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-sm text-tinta ring-1 ring-inset ring-garis
+            placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-daun-600;
+    }
+    .input-error {
+        @apply ring-cabai-500;
+    }
+    .kartu {
+        @apply rounded-2xl bg-white ring-1 ring-garis/80 shadow-[0_1px_3px_rgba(28,25,23,0.03)];
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
